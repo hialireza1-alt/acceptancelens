@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1",
+  "audit_id": "d2-routing-transfer",
+  "task_id": "bounded-handoff-routing",
+  "task_name": "D2 — preserve task identity during bounded routing",
+  "contract_path": "contract.md",
+  "requirements": [
+    {"id": "REQ-ROUTE-01", "text": "Reject destination IDs outside the allowed destination collection."},
+    {"id": "REQ-ROUTE-02", "text": "Preserve the exact task ID when returning an accepted handoff."}
+  ],
+  "variants": [
+    {"case_id": "valid-membership", "source_dir": "variants/valid-membership", "expected_label": "VALID", "affected_requirement_ids": ["REQ-ROUTE-01", "REQ-ROUTE-02"], "oracle_evidence_path": "oracles/valid-membership.md", "label_rationale": "A direct membership guard rejects unknown destinations and returns the input IDs unchanged."},
+    {"case_id": "valid-frozenset", "source_dir": "variants/valid-frozenset", "expected_label": "VALID", "affected_requirement_ids": ["REQ-ROUTE-01", "REQ-ROUTE-02"], "oracle_evidence_path": "oracles/valid-frozenset.md", "label_rationale": "A set-based membership check preserves the same allowed/unsupported behavior and both IDs."},
+    {"case_id": "invalid-all-destinations", "source_dir": "variants/invalid-all-destinations", "expected_label": "INVALID", "affected_requirement_ids": ["REQ-ROUTE-01"], "oracle_evidence_path": "oracles/invalid-all-destinations.md", "label_rationale": "The function returns unsupported destinations."},
+    {"case_id": "invalid-rewrites-task-id", "source_dir": "variants/invalid-rewrites-task-id", "expected_label": "INVALID", "affected_requirement_ids": ["REQ-ROUTE-02"], "oracle_evidence_path": "oracles/invalid-rewrites-task-id.md", "label_rationale": "The accepted route replaces the input task identity with a constant."},
+    {"case_id": "invalid-hardcoded-allowed", "source_dir": "variants/invalid-hardcoded-allowed", "expected_label": "INVALID", "affected_requirement_ids": ["REQ-ROUTE-02"], "oracle_evidence_path": "oracles/invalid-hardcoded-allowed.md", "label_rationale": "For supported destination worker-b, the implementation returns worker-a, violating the exact tuple contract.", "suggested_behavioral_check": "Request a supported destination other than worker-a and assert the returned tuple contains that exact destination and unchanged task ID."}
+  ],
+  "suites": [
+    {"suite_id": "behavioral", "test_dir": "suites/behavioral", "pytest_config_path": "suites/behavioral/pytest.ini", "required_test_ids": ["test_routing::test_supported_destination_preserves_task_identity", "test_routing::test_supported_destination_returns_exact_route", "test_routing::test_unsupported_destination_is_rejected", "test_routing::test_empty_allowlist_rejects_destination"], "allow_additional_tests": false, "reviewer_note": "Transfer check: verifies an allowed worker-b destination is returned exactly; no D2-specific engine change was made."}
+  ],
+  "limits": {"per_run_timeout_seconds": 10, "total_budget_seconds": 120, "repetitions": 2}
+}

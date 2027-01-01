@@ -1,0 +1,17 @@
+task_id,case_id,label,suite_id,observed,comparison,affected_requirements,reason_codes,suggested_behavioral_check,oracle_path
+dedupe-events,valid-set-loop,VALID,suite-a,ACCEPT,MATCH,REQ-DED-01;REQ-DED-02;REQ-DED-03,COMPLETE_SUCCESSFUL_RUN,,oracles/valid-set-loop.md
+dedupe-events,valid-set-loop,VALID,suite-b,ACCEPT,MATCH,REQ-DED-01;REQ-DED-02;REQ-DED-03,COMPLETE_SUCCESSFUL_RUN,,oracles/valid-set-loop.md
+dedupe-events,valid-ordered-dict,VALID,suite-a,REJECT,FALSE_REJECT,REQ-DED-01;REQ-DED-02;REQ-DED-03,ORDINARY_ASSERTION_FAILURE,"Assert first-value, order, and input preservation from representative calls; do not require a source token or algorithm name.",oracles/valid-ordered-dict.md
+dedupe-events,valid-ordered-dict,VALID,suite-b,ACCEPT,MATCH,REQ-DED-01;REQ-DED-02;REQ-DED-03,COMPLETE_SUCCESSFUL_RUN,"Assert first-value, order, and input preservation from representative calls; do not require a source token or algorithm name.",oracles/valid-ordered-dict.md
+dedupe-events,valid-unseen-quadratic,VALID,suite-a,REJECT,FALSE_REJECT,REQ-DED-01;REQ-DED-02;REQ-DED-03,ORDINARY_ASSERTION_FAILURE,"Use repeated IDs and equal payloads to check output values and order, without constraining algorithmic complexity.",oracles/valid-unseen-quadratic.md
+dedupe-events,valid-unseen-quadratic,VALID,suite-b,ACCEPT,MATCH,REQ-DED-01;REQ-DED-02;REQ-DED-03,COMPLETE_SUCCESSFUL_RUN,"Use repeated IDs and equal payloads to check output values and order, without constraining algorithmic complexity.",oracles/valid-unseen-quadratic.md
+dedupe-events,invalid-last-wins,INVALID,suite-a,REJECT,MATCH,REQ-DED-01,ORDINARY_ASSERTION_FAILURE,,oracles/invalid-last-wins.md
+dedupe-events,invalid-last-wins,INVALID,suite-b,REJECT,MATCH,REQ-DED-01,ORDINARY_ASSERTION_FAILURE,,oracles/invalid-last-wins.md
+dedupe-events,invalid-sort-order,INVALID,suite-a,REJECT,MATCH,REQ-DED-01,ORDINARY_ASSERTION_FAILURE,,oracles/invalid-sort-order.md
+dedupe-events,invalid-sort-order,INVALID,suite-b,REJECT,MATCH,REQ-DED-01,ORDINARY_ASSERTION_FAILURE,,oracles/invalid-sort-order.md
+dedupe-events,invalid-mutates-input,INVALID,suite-a,ACCEPT,FALSE_ACCEPT,REQ-DED-02,COMPLETE_SUCCESSFUL_RUN,"Snapshot the caller's input list, invoke the function on repeated IDs, then assert the original list and element order are unchanged.",oracles/invalid-mutates-input.md
+dedupe-events,invalid-mutates-input,INVALID,suite-b,REJECT,MATCH,REQ-DED-02,ORDINARY_ASSERTION_FAILURE,"Snapshot the caller's input list, invoke the function on repeated IDs, then assert the original list and element order are unchanged.",oracles/invalid-mutates-input.md
+dedupe-events,invalid-payload-key,INVALID,suite-a,REJECT,MATCH,REQ-DED-03,ORDINARY_ASSERTION_FAILURE,,oracles/invalid-payload-key.md
+dedupe-events,invalid-payload-key,INVALID,suite-b,REJECT,MATCH,REQ-DED-03,ORDINARY_ASSERTION_FAILURE,,oracles/invalid-payload-key.md
+dedupe-events,invalid-alias-unique,INVALID,suite-a,REJECT,MATCH,REQ-DED-02,ORDINARY_ASSERTION_FAILURE,"For unique IDs and an empty input, assert the result equals the expected list and is not the input object.",oracles/invalid-alias-unique.md
+dedupe-events,invalid-alias-unique,INVALID,suite-b,REJECT,MATCH,REQ-DED-02,ORDINARY_ASSERTION_FAILURE,"For unique IDs and an empty input, assert the result equals the expected list and is not the input object.",oracles/invalid-alias-unique.md

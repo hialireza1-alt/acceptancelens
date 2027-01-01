@@ -1,0 +1,10 @@
+$ PYTHONPATH=src .venv/bin/python -m acceptancelens demo --out ../evidence/showcase-demo-final/run --trusted-local
+D1 — first-event event deduplication (d1-dedupe-a-b) — COMPLETED
+Cases: 8; runs: 32/32
+suite-a: false accepts=1, false rejects=2, unresolved=0
+suite-b: false accepts=0, false rejects=0, unresolved=0
+D2 — preserve task identity during bounded routing (d2-routing-transfer) — COMPLETED
+Cases: 5; runs: 10/10
+behavioral: false accepts=0, false rejects=0, unresolved=0
+Demo index: ../evidence/showcase-demo-final/run/index.html
+Demo summary: ../evidence/showcase-demo-final/run/README.md

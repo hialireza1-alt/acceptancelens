@@ -1,0 +1,1 @@
+For distinct IDs and empty input returns the very same list, violating new-list requirement.

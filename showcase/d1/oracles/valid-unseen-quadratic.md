@@ -1,0 +1,1 @@
+For each index includes precisely the first occurrence; new list; no mutation.

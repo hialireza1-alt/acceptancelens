@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1",
+  "audit_id": "priority-resolver-example",
+  "task_id": "priority-resolver",
+  "task_name": "Customer audit starter — priority resolver",
+  "contract_path": "contract.md",
+  "requirements": [
+    {"id": "REQ-PRIO-01", "text": "Preserve low, normal, and high exactly."},
+    {"id": "REQ-PRIO-02", "text": "Return None for unknown and differently cased values."}
+  ],
+  "variants": [
+    {"case_id": "valid-dict-lookup", "source_dir": "variants/valid-dict-lookup", "expected_label": "VALID", "affected_requirement_ids": ["REQ-PRIO-01", "REQ-PRIO-02"], "oracle_evidence_path": "oracles/valid-dict-lookup.md", "label_rationale": "A mapping lookup returns each exact allowed value and None for every other hashable value."},
+    {"case_id": "valid-branch-table", "source_dir": "variants/valid-branch-table", "expected_label": "VALID", "affected_requirement_ids": ["REQ-PRIO-01", "REQ-PRIO-02"], "oracle_evidence_path": "oracles/valid-branch-table.md", "label_rationale": "Explicit equality branches preserve allowed values and return None for all other inputs."},
+    {"case_id": "invalid-casefold", "source_dir": "variants/invalid-casefold", "expected_label": "INVALID", "affected_requirement_ids": ["REQ-PRIO-02"], "oracle_evidence_path": "oracles/invalid-casefold.md", "label_rationale": "Case folding converts HIGH to high even though the contract requires exact case-sensitive values.", "suggested_behavioral_check": "Assert that HIGH returns None while high returns high."},
+    {"case_id": "invalid-default-low", "source_dir": "variants/invalid-default-low", "expected_label": "INVALID", "affected_requirement_ids": ["REQ-PRIO-02"], "oracle_evidence_path": "oracles/invalid-default-low.md", "label_rationale": "Unknown values such as urgent default to low instead of returning None.", "suggested_behavioral_check": "Assert that an unknown value such as urgent returns None."}
+  ],
+  "suites": [
+    {"suite_id": "behavioral", "test_dir": "suites/behavioral", "pytest_config_path": "suites/behavioral/pytest.ini", "required_test_ids": ["test_priority::test_all_allowed_values_are_preserved", "test_priority::test_unknown_value_is_rejected", "test_priority::test_wrong_case_is_rejected"], "allow_additional_tests": false, "reviewer_note": "Checks each contract requirement with example values and has no source-text or algorithm constraint."}
+  ],
+  "limits": {"per_run_timeout_seconds": 10, "total_budget_seconds": 120, "repetitions": 2}
+}

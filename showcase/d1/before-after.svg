@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">Measured D1 two-sided acceptance-suite comparison</title>
+<desc id="desc">Suite A falsely accepted 1 invalid case and falsely rejected 2 valid alternatives. Suite B had zero false accepts, zero false rejects and zero unresolved cases across 8 cases.</desc>
+<rect width="1200" height="500" rx="24" fill="#f2f5f9"/><text x="52" y="72" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#15243b">D1 · same frozen cases, different suite quality</text>
+<text x="54" y="112" font-family="Arial,sans-serif" font-size="18" fill="#526176">8 designed variants · 3 valid · 5 invalid · two repetitions</text>
+<rect x="48" y="150" width="535" height="290" rx="18" fill="#fff" stroke="#d5dce7"/><text x="78" y="200" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#15243b">Suite A · weak checks</text>
+<text x="78" y="252" font-family="Arial,sans-serif" font-size="21" fill="#293b55">False accepts</text><text x="490" y="252" text-anchor="end" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#b42318">1</text>
+<text x="78" y="302" font-family="Arial,sans-serif" font-size="21" fill="#293b55">False rejects</text><text x="490" y="302" text-anchor="end" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#b42318">2</text>
+<text x="78" y="352" font-family="Arial,sans-serif" font-size="17" fill="#526176">It accepts an input-mutating defect and rejects</text><text x="78" y="379" font-family="Arial,sans-serif" font-size="17" fill="#526176">two correct alternatives that avoid its source-name rule.</text>
+<rect x="617" y="150" width="535" height="290" rx="18" fill="#fff" stroke="#7aa69a" stroke-width="2"/><text x="647" y="200" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#15243b">Suite B · contract checks</text>
+<text x="647" y="252" font-family="Arial,sans-serif" font-size="21" fill="#293b55">False accepts</text><text x="1060" y="252" text-anchor="end" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#16794b">0</text>
+<text x="647" y="302" font-family="Arial,sans-serif" font-size="21" fill="#293b55">False rejects</text><text x="1060" y="302" text-anchor="end" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#16794b">0</text>
+<text x="647" y="352" font-family="Arial,sans-serif" font-size="17" fill="#526176">Covers order, first value, distinct IDs, input stability,</text><text x="647" y="379" font-family="Arial,sans-serif" font-size="17" fill="#526176">empty input and fresh-list identity. Unresolved: 0.</text>
+<text x="52" y="475" font-family="Arial,sans-serif" font-size="14" fill="#526176">Measured from frozen D1 runs · designed cases, not unseen generalization</text></svg>

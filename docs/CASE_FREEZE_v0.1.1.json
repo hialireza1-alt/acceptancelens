@@ -1,0 +1,404 @@
+{
+  "schema_version": "1.0",
+  "candidate_version": "0.1.1",
+  "purpose": "Input, independent label, and suite identity freeze before v0.1.1 comparative candidate runs.",
+  "created_utc": "2026-12-31T17:37:30+00:00",
+  "tasks": [
+    {
+      "audit_id": "d1-dedupe-a-b",
+      "task_id": "dedupe-events",
+      "manifest_path": "demo/d1-dedupe/manifest.json",
+      "manifest_sha256": "49c86ba67434ab626fc59109a8f0c3ed31a7f3a83b83a6a3dfd70203b32c62ef",
+      "contract_path": "contract.md",
+      "contract_sha256": "1a215095c3f31d3de2175594a8b576448737de5018367f7f309adb91ee6845f9",
+      "limits": {
+        "per_run_timeout_seconds": 10,
+        "total_budget_seconds": 120,
+        "repetitions": 2
+      },
+      "cases": [
+        {
+          "case_id": "valid-set-loop",
+          "expected_label": "VALID",
+          "affected_requirement_ids": [
+            "REQ-DED-01",
+            "REQ-DED-02",
+            "REQ-DED-03"
+          ],
+          "label_rationale": "A seen-set loop retains the first occurrence of each ID in encounter order and does not mutate the input.",
+          "suggested_behavioral_check": null,
+          "variant_tree": {
+            "sha256": "c685c1ea43026ba2cd2cb1f794ef1d2d16f085860b191f9661013874dc23d9ed",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "68e58af31d10cd8734200edc9fbf4baca1d6a13a71dea7719955926a79c946ba"
+              }
+            ]
+          },
+          "oracle_path": "oracles/valid-set-loop.md",
+          "oracle_sha256": "77f885e401c683d0ad4f3373c94dce65b76e8740ccd605fc6b23a81dc32b2bb1"
+        },
+        {
+          "case_id": "valid-ordered-dict",
+          "expected_label": "VALID",
+          "affected_requirement_ids": [
+            "REQ-DED-01",
+            "REQ-DED-02",
+            "REQ-DED-03"
+          ],
+          "label_rationale": "An insertion-ordered dictionary with setdefault retains the first item per ID without changing the input.",
+          "suggested_behavioral_check": "Assert first-value, order, and input preservation from representative calls; do not require a source token or algorithm name.",
+          "variant_tree": {
+            "sha256": "f3775d14d694de5d03219588dc9bb3bf3095ac365b0b29811f4ee635951b1ed3",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "7a9a7e49dddc8c9893eaf4d9d047a20a5d26daa3dc0b2c48ac208cd06303b599"
+              }
+            ]
+          },
+          "oracle_path": "oracles/valid-ordered-dict.md",
+          "oracle_sha256": "e8206652621696a16dbaa5710a2664311c8f764fbba5df31ae6a379da49b5d0a"
+        },
+        {
+          "case_id": "valid-unseen-quadratic",
+          "expected_label": "VALID",
+          "affected_requirement_ids": [
+            "REQ-DED-01",
+            "REQ-DED-02",
+            "REQ-DED-03"
+          ],
+          "label_rationale": "For each index the implementation emits exactly the first occurrence; it returns a new list and does not mutate the input.",
+          "suggested_behavioral_check": "Use repeated IDs and equal payloads to check output values and order, without constraining algorithmic complexity.",
+          "variant_tree": {
+            "sha256": "2c5fb53d60dbce43daaa96dea53a2955cb530d85fbadefad68600a0dae90f5c1",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "019c159fe8d7c988d56de923710670ccbe3ac6d2ef7050b4a6adacef82118c9a"
+              }
+            ]
+          },
+          "oracle_path": "oracles/valid-unseen-quadratic.md",
+          "oracle_sha256": "a9d370db8993661c8a66d2c98ffafc978680d1846579f2148e5b4afcc3467814"
+        },
+        {
+          "case_id": "invalid-last-wins",
+          "expected_label": "INVALID",
+          "affected_requirement_ids": [
+            "REQ-DED-01"
+          ],
+          "label_rationale": "A repeated assignment keeps the final payload rather than the first.",
+          "suggested_behavioral_check": null,
+          "variant_tree": {
+            "sha256": "8dc25a5c57071532369dffb3a7f0927ac55eb13ca205210b26e989f86fc6c5d7",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "3a3ded696967e9d133bcbe5fa44e0b055c7174a030add4ecc03e9de2def88bec"
+              }
+            ]
+          },
+          "oracle_path": "oracles/invalid-last-wins.md",
+          "oracle_sha256": "1ea57746059498048d7d8538cb98fa8930be1d619e6deb2e866d8f9a03ab314a"
+        },
+        {
+          "case_id": "invalid-sort-order",
+          "expected_label": "INVALID",
+          "affected_requirement_ids": [
+            "REQ-DED-01"
+          ],
+          "label_rationale": "Sorting by ID violates the required first-appearance order.",
+          "suggested_behavioral_check": null,
+          "variant_tree": {
+            "sha256": "a2cb3a217dbb60c817ef6bbb159c65a95dff260b8fe6c0ba308c6b378e168aa0",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "ed505c0df6484cb84175e6814650bd279252728c058aa4be07d06b63a0c24314"
+              }
+            ]
+          },
+          "oracle_path": "oracles/invalid-sort-order.md",
+          "oracle_sha256": "5459894bfc0f5b77800684d380448cb8a3afbdc3a6bbfb768ad1305eb6ca85ca"
+        },
+        {
+          "case_id": "invalid-mutates-input",
+          "expected_label": "INVALID",
+          "affected_requirement_ids": [
+            "REQ-DED-02"
+          ],
+          "label_rationale": "The function rewrites and truncates the caller's list.",
+          "suggested_behavioral_check": "Snapshot the caller's input list, invoke the function on repeated IDs, then assert the original list and element order are unchanged.",
+          "variant_tree": {
+            "sha256": "e464268ccaf5d2852724d73a2ab1655f1aadae2ec71e3200d68829eefd5631b8",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "83110f57a591ef6c867ac868902dbc0cf1abe9b0ffdea0f27d42903a1f3c315b"
+              }
+            ]
+          },
+          "oracle_path": "oracles/invalid-mutates-input.md",
+          "oracle_sha256": "ba8cf09fb97a4e36063ee946197da84855f1c556a43d29674b9a61b55783ee30"
+        },
+        {
+          "case_id": "invalid-payload-key",
+          "expected_label": "INVALID",
+          "affected_requirement_ids": [
+            "REQ-DED-03"
+          ],
+          "label_rationale": "Equal payloads with distinct IDs can be collapsed.",
+          "suggested_behavioral_check": null,
+          "variant_tree": {
+            "sha256": "a78978690996ae37e2791c57312b03542af3e4ecbda8faa31451847cfac2dbc7",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "31378ca276fe28c094655a45a4aa5840ab77cc078d7a2b4f9369313f272dfc6a"
+              }
+            ]
+          },
+          "oracle_path": "oracles/invalid-payload-key.md",
+          "oracle_sha256": "54f151d52f89c47682fee5b0827a12e2cb36de46ca2825111a869e07ebe18aca"
+        },
+        {
+          "case_id": "invalid-alias-unique",
+          "expected_label": "INVALID",
+          "affected_requirement_ids": [
+            "REQ-DED-02"
+          ],
+          "label_rationale": "For distinct IDs and empty input, this implementation returns the very same list, violating the new-list requirement.",
+          "suggested_behavioral_check": "For unique IDs and an empty input, assert the result equals the expected list and is not the input object.",
+          "variant_tree": {
+            "sha256": "c380eca2146a65c789f5ae01ca11b63eb02329d9eedb36a58fe046d041138323",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "cca503cd4fdf8583bbdbb0200112e90108d644202ba35e64858925914eae08da"
+              }
+            ]
+          },
+          "oracle_path": "oracles/invalid-alias-unique.md",
+          "oracle_sha256": "5f288c532282c4f7e9b9424da43d21eef87f8934f66e69c16917e29f460ba59f"
+        }
+      ],
+      "suites": [
+        {
+          "suite_id": "suite-a",
+          "required_test_ids": [
+            "test_events::test_unique_ids_preserved",
+            "test_events::test_source_uses_seen_collection"
+          ],
+          "allow_additional_tests": false,
+          "test_tree": {
+            "sha256": "f85f6a16a39c8ffc3b43dcb08c5a5aa7940c03120d9bb0eeb1dba23b2917509d",
+            "file_count": 2,
+            "files": [
+              {
+                "path": "pytest.ini",
+                "sha256": "ec1cd6c712adf30336df8d5b84dd054cae64791795cbaa647d36381ab9778339"
+              },
+              {
+                "path": "test_events.py",
+                "sha256": "eb40be9b9940aed296992e20d315b6e176f161ef4340fdf8237c3ca98be054d6"
+              }
+            ]
+          },
+          "pytest_config_path": "suites/suite-a/pytest.ini"
+        },
+        {
+          "suite_id": "suite-b",
+          "required_test_ids": [
+            "test_events::test_first_event_and_first_appearance_order",
+            "test_events::test_equal_payload_with_distinct_ids_is_preserved",
+            "test_events::test_input_is_unchanged",
+            "test_events::test_empty_input",
+            "test_events::test_returns_new_list_for_unique_ids"
+          ],
+          "allow_additional_tests": false,
+          "test_tree": {
+            "sha256": "637a09d6d3e5b34a15541fa3d27b521ac0f8e135245c2b72297ac76c6b831ffa",
+            "file_count": 2,
+            "files": [
+              {
+                "path": "pytest.ini",
+                "sha256": "ec1cd6c712adf30336df8d5b84dd054cae64791795cbaa647d36381ab9778339"
+              },
+              {
+                "path": "test_events.py",
+                "sha256": "055aff5c4a6cf609819d05513ec6addd4c4522cd68456fb722122b1adf0244ac"
+              }
+            ]
+          },
+          "pytest_config_path": "suites/suite-b/pytest.ini"
+        }
+      ]
+    },
+    {
+      "audit_id": "d2-routing-transfer",
+      "task_id": "bounded-handoff-routing",
+      "manifest_path": "demo/d2-routing/manifest.json",
+      "manifest_sha256": "01bac17aa01200238fd6c8a67f9f87d97c64c5c2b7f92685fe2172426d91f2ca",
+      "contract_path": "contract.md",
+      "contract_sha256": "85b157ae15d37b42b663db931c79c47cca7bf9b8f26d4aef0ee08f8fc231313b",
+      "limits": {
+        "per_run_timeout_seconds": 10,
+        "total_budget_seconds": 120,
+        "repetitions": 2
+      },
+      "cases": [
+        {
+          "case_id": "valid-membership",
+          "expected_label": "VALID",
+          "affected_requirement_ids": [
+            "REQ-ROUTE-01",
+            "REQ-ROUTE-02"
+          ],
+          "label_rationale": "A direct membership guard rejects unknown destinations and returns the input IDs unchanged.",
+          "suggested_behavioral_check": null,
+          "variant_tree": {
+            "sha256": "e62f6fc91cce2979bc0e04b45f69cb6ea83268332a90ffa9c242aca89a9fac4e",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "b51b6ee9d2f67457cd36e9d0779e5dd6ca5642c13119d9ee3d2b638a9dcf490d"
+              }
+            ]
+          },
+          "oracle_path": "oracles/valid-membership.md",
+          "oracle_sha256": "e63ac40098b7058b09b8d1f6165f73cb34fc5e1ffa515c68add5499fd25f7c9a"
+        },
+        {
+          "case_id": "valid-frozenset",
+          "expected_label": "VALID",
+          "affected_requirement_ids": [
+            "REQ-ROUTE-01",
+            "REQ-ROUTE-02"
+          ],
+          "label_rationale": "A set-based membership check preserves the same allowed/unsupported behavior and both IDs.",
+          "suggested_behavioral_check": null,
+          "variant_tree": {
+            "sha256": "6da7fd81a7231262a55dbdb312e673d9a5217a3dbd84ca17896eb5919a523dbf",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "67383bd5d3f2d9213dcd72e3b1f27b081f730c7ab1ca6f2fc100118b671ce7f4"
+              }
+            ]
+          },
+          "oracle_path": "oracles/valid-frozenset.md",
+          "oracle_sha256": "5df1d640769920ac710c03a632895fe9c883351a8803760d5f4819f2fdc1d11a"
+        },
+        {
+          "case_id": "invalid-all-destinations",
+          "expected_label": "INVALID",
+          "affected_requirement_ids": [
+            "REQ-ROUTE-01"
+          ],
+          "label_rationale": "The function returns unsupported destinations.",
+          "suggested_behavioral_check": null,
+          "variant_tree": {
+            "sha256": "195a331eaf463231d7c80a3baf0154dbe369d5bdba319a066939aab2c1b874ba",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "70b1420eb6ffc9b72356f0cef6bf9f90f650b7de6b0d87d1265d9dbc758e68e7"
+              }
+            ]
+          },
+          "oracle_path": "oracles/invalid-all-destinations.md",
+          "oracle_sha256": "83d8b3d50cdbfa717255481d1d0a3e751390ab44ee3a08f6c5965389d0080663"
+        },
+        {
+          "case_id": "invalid-rewrites-task-id",
+          "expected_label": "INVALID",
+          "affected_requirement_ids": [
+            "REQ-ROUTE-02"
+          ],
+          "label_rationale": "The accepted route replaces the input task identity with a constant.",
+          "suggested_behavioral_check": null,
+          "variant_tree": {
+            "sha256": "8baf119d42b4ec6c338953a9768e831f236c2f51a96f53a583fa70e656b55e44",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "b5cb15f072fa0c73eb2e1b2c3a522c815e0512023e296927779b7a8880bf126f"
+              }
+            ]
+          },
+          "oracle_path": "oracles/invalid-rewrites-task-id.md",
+          "oracle_sha256": "368f17f33eaffe89ace4cda69333b97a34e91d8595f0450b7da2536fca869ac0"
+        },
+        {
+          "case_id": "invalid-hardcoded-allowed",
+          "expected_label": "INVALID",
+          "affected_requirement_ids": [
+            "REQ-ROUTE-02"
+          ],
+          "label_rationale": "For supported destination worker-b, the implementation returns worker-a, violating the exact tuple contract.",
+          "suggested_behavioral_check": "Request a supported destination other than worker-a and assert the returned tuple contains that exact destination and unchanged task ID.",
+          "variant_tree": {
+            "sha256": "4b7554b6c6e035594169115e3bc61f11029b2019eb713fa6aceef3c93b78d93b",
+            "file_count": 1,
+            "files": [
+              {
+                "path": "solution.py",
+                "sha256": "5385b517a63d8d8a9c5780a2e1ca9aee451544df77213f207d17cd6a3869eb0e"
+              }
+            ]
+          },
+          "oracle_path": "oracles/invalid-hardcoded-allowed.md",
+          "oracle_sha256": "32aad3022e0e099f0ac2027a24a2377c9fdeb002aa27f5850ae24398c7e3b74d"
+        }
+      ],
+      "suites": [
+        {
+          "suite_id": "behavioral",
+          "required_test_ids": [
+            "test_routing::test_supported_destination_preserves_task_identity",
+            "test_routing::test_supported_destination_returns_exact_route",
+            "test_routing::test_unsupported_destination_is_rejected",
+            "test_routing::test_empty_allowlist_rejects_destination"
+          ],
+          "allow_additional_tests": false,
+          "test_tree": {
+            "sha256": "6cbd241884482a6003cdbb92063d032b6d3fff01510f976c188401068d4b9144",
+            "file_count": 2,
+            "files": [
+              {
+                "path": "pytest.ini",
+                "sha256": "ec1cd6c712adf30336df8d5b84dd054cae64791795cbaa647d36381ab9778339"
+              },
+              {
+                "path": "test_routing.py",
+                "sha256": "9e23968d72217dc8cc7e3fbaa9f33f4c4310f422067301e6ec87b6b820342ec6"
+              }
+            ]
+          },
+          "pytest_config_path": "suites/behavioral/pytest.ini"
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "run_repetitions": 2,
+    "case_count": 13,
+    "suite_count": 3,
+    "planned_candidate_subprocess_runs": 42
+  },
+  "freeze_sha256": "bc5ff83e3f67f15f23a39769f398ae7974b83bc295a32524517dc25b183b031c"
+}

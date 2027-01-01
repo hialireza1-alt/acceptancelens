@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1",
+  "audit_id": "d1-dedupe-a-b",
+  "task_id": "dedupe-events",
+  "task_name": "D1 — first-event event deduplication",
+  "contract_path": "contract.md",
+  "requirements": [
+    {"id": "REQ-DED-01", "text": "Deduplicate by event ID while keeping first values and first-appearance order."},
+    {"id": "REQ-DED-02", "text": "Return a new list, preserve the input, and handle empty input."},
+    {"id": "REQ-DED-03", "text": "Keep different IDs distinct when their payloads are equal."}
+  ],
+  "variants": [
+    {"case_id": "valid-set-loop", "source_dir": "variants/valid-set-loop", "expected_label": "VALID", "affected_requirement_ids": ["REQ-DED-01", "REQ-DED-02", "REQ-DED-03"], "oracle_evidence_path": "oracles/valid-set-loop.md", "label_rationale": "A seen-set loop retains the first occurrence of each ID in encounter order and does not mutate the input."},
+    {"case_id": "valid-ordered-dict", "source_dir": "variants/valid-ordered-dict", "expected_label": "VALID", "affected_requirement_ids": ["REQ-DED-01", "REQ-DED-02", "REQ-DED-03"], "oracle_evidence_path": "oracles/valid-ordered-dict.md", "label_rationale": "An insertion-ordered dictionary with setdefault retains the first item per ID without changing the input.", "suggested_behavioral_check": "Assert first-value, order, and input preservation from representative calls; do not require a source token or algorithm name."},
+    {"case_id": "valid-unseen-quadratic", "source_dir": "variants/valid-unseen-quadratic", "expected_label": "VALID", "affected_requirement_ids": ["REQ-DED-01", "REQ-DED-02", "REQ-DED-03"], "oracle_evidence_path": "oracles/valid-unseen-quadratic.md", "label_rationale": "For each index the implementation emits exactly the first occurrence; it returns a new list and does not mutate the input.", "suggested_behavioral_check": "Use repeated IDs and equal payloads to check output values and order, without constraining algorithmic complexity."},
+    {"case_id": "invalid-last-wins", "source_dir": "variants/invalid-last-wins", "expected_label": "INVALID", "affected_requirement_ids": ["REQ-DED-01"], "oracle_evidence_path": "oracles/invalid-last-wins.md", "label_rationale": "A repeated assignment keeps the final payload rather than the first."},
+    {"case_id": "invalid-sort-order", "source_dir": "variants/invalid-sort-order", "expected_label": "INVALID", "affected_requirement_ids": ["REQ-DED-01"], "oracle_evidence_path": "oracles/invalid-sort-order.md", "label_rationale": "Sorting by ID violates the required first-appearance order."},
+    {"case_id": "invalid-mutates-input", "source_dir": "variants/invalid-mutates-input", "expected_label": "INVALID", "affected_requirement_ids": ["REQ-DED-02"], "oracle_evidence_path": "oracles/invalid-mutates-input.md", "label_rationale": "The function rewrites and truncates the caller's list.", "suggested_behavioral_check": "Snapshot the caller's input list, invoke the function on repeated IDs, then assert the original list and element order are unchanged."},
+    {"case_id": "invalid-payload-key", "source_dir": "variants/invalid-payload-key", "expected_label": "INVALID", "affected_requirement_ids": ["REQ-DED-03"], "oracle_evidence_path": "oracles/invalid-payload-key.md", "label_rationale": "Equal payloads with distinct IDs can be collapsed."},
+    {"case_id": "invalid-alias-unique", "source_dir": "variants/invalid-alias-unique", "expected_label": "INVALID", "affected_requirement_ids": ["REQ-DED-02"], "oracle_evidence_path": "oracles/invalid-alias-unique.md", "label_rationale": "For distinct IDs and empty input, this implementation returns the very same list, violating the new-list requirement.", "suggested_behavioral_check": "For unique IDs and an empty input, assert the result equals the expected list and is not the input object."}
+  ],
+  "suites": [
+    {"suite_id": "suite-a", "test_dir": "suites/suite-a", "pytest_config_path": "suites/suite-a/pytest.ini", "required_test_ids": ["test_events::test_unique_ids_preserved", "test_events::test_source_uses_seen_collection"], "allow_additional_tests": false, "reviewer_note": "Intentionally under-tests duplicate behavior and rejects a valid implementation that does not contain the preferred local variable name."},
+    {"suite_id": "suite-b", "test_dir": "suites/suite-b", "pytest_config_path": "suites/suite-b/pytest.ini", "required_test_ids": ["test_events::test_first_event_and_first_appearance_order", "test_events::test_equal_payload_with_distinct_ids_is_preserved", "test_events::test_input_is_unchanged", "test_events::test_empty_input", "test_events::test_returns_new_list_for_unique_ids"], "allow_additional_tests": false, "reviewer_note": "Uses contract-level outcomes, directly checks fresh-list identity for empty and unique inputs, and has no internal algorithm or source-token restriction."}
+  ],
+  "limits": {"per_run_timeout_seconds": 10, "total_budget_seconds": 120, "repetitions": 2}
+}

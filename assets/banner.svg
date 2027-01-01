@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="360" viewBox="0 0 1400 360" role="img" aria-labelledby="title desc">
+  <title id="title">AcceptanceLens</title>
+  <desc id="desc">A teal lens highlights a four-cell acceptance decision matrix on a navy background.</desc>
+  <rect width="1400" height="360" rx="28" fill="#13233c"/>
+  <circle cx="1175" cy="176" r="105" fill="none" stroke="#7ce0d3" stroke-width="13" opacity=".9"/>
+  <path d="M1248 250l75 75" stroke="#7ce0d3" stroke-width="20" stroke-linecap="round"/>
+  <rect x="1101" y="102" width="150" height="150" rx="12" fill="#f6f8fb"/>
+  <path d="M1176 102v150M1101 177h150" stroke="#13233c" stroke-width="4"/>
+  <circle cx="1138" cy="139" r="10" fill="#078577"/><circle cx="1213" cy="139" r="10" fill="#ad3843"/>
+  <circle cx="1138" cy="214" r="10" fill="#a66f00"/><circle cx="1213" cy="214" r="10" fill="#078577"/>
+  <text x="78" y="110" fill="#8ce9dd" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="25" font-weight="700" letter-spacing="5">LOCAL ACCEPTANCE-SUITE AUDIT</text>
+  <text x="78" y="190" fill="#ffffff" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="62" font-weight="750">AcceptanceLens</text>
+  <text x="80" y="252" fill="#dce6f2" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="28">A green test suite can still make the wrong call.</text>
+</svg>

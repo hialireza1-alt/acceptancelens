@@ -1,0 +1,6 @@
+task_id,case_id,label,suite_id,observed,comparison,affected_requirements,reason_codes,suggested_behavioral_check,oracle_path
+bounded-handoff-routing,valid-membership,VALID,behavioral,ACCEPT,MATCH,REQ-ROUTE-01;REQ-ROUTE-02,COMPLETE_SUCCESSFUL_RUN,,oracles/valid-membership.md
+bounded-handoff-routing,valid-frozenset,VALID,behavioral,ACCEPT,MATCH,REQ-ROUTE-01;REQ-ROUTE-02,COMPLETE_SUCCESSFUL_RUN,,oracles/valid-frozenset.md
+bounded-handoff-routing,invalid-all-destinations,INVALID,behavioral,REJECT,MATCH,REQ-ROUTE-01,ORDINARY_ASSERTION_FAILURE,,oracles/invalid-all-destinations.md
+bounded-handoff-routing,invalid-rewrites-task-id,INVALID,behavioral,REJECT,MATCH,REQ-ROUTE-02,ORDINARY_ASSERTION_FAILURE,,oracles/invalid-rewrites-task-id.md
+bounded-handoff-routing,invalid-hardcoded-allowed,INVALID,behavioral,REJECT,MATCH,REQ-ROUTE-02,ORDINARY_ASSERTION_FAILURE,Request a supported destination other than worker-a and assert the returned tuple contains that exact destination and unchanged task ID.,oracles/invalid-hardcoded-allowed.md
